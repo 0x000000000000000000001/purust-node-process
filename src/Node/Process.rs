@@ -693,16 +693,16 @@ pub fn Node_Process_resourceUsage() -> crate::UnknownType {
 // Standard streams
 // ---------------------------------------------------------------------------
 
-pub fn Node_Process_stdin() -> crate::UnknownType {
-    Purs_Node_Stream::purust_stream_box(stdin_stream())
+pub fn Node_Process_stdin() -> Rc<Purs_Node_Stream::Stream> {
+    stdin_stream()
 }
 
-pub fn Node_Process_stdout() -> crate::UnknownType {
-    Purs_Node_Stream::purust_stream_box(stdio_stream(1, &STDOUT))
+pub fn Node_Process_stdout() -> Rc<Purs_Node_Stream::Stream> {
+    stdio_stream(1, &STDOUT)
 }
 
-pub fn Node_Process_stderr() -> crate::UnknownType {
-    Purs_Node_Stream::purust_stream_box(stdio_stream(2, &STDERR))
+pub fn Node_Process_stderr() -> Rc<Purs_Node_Stream::Stream> {
+    stdio_stream(2, &STDERR)
 }
 
 pub fn Node_Process_stdinIsTTY() -> bool {
